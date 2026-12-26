@@ -6,7 +6,6 @@
   <title>ytaの一言日記｜誇り高きサイヤ人の王子プロデュース</title>
   <meta name="description" content="ytaの一言日記。一日に一言だけ残す静かな日記。誇り高きサイヤ人の王子プロデュース。">
   <meta name="robots" content="index,follow">
-  <!-- 公開URLが決まったら canonical と og:url を実際のアドレスに書き換える -->
   <link rel="canonical" href="https://diamondwaves60219-maker.github.io/yta-diary/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ytaの一言日記">
@@ -24,80 +23,148 @@
     "@type": "Blog",
     "name": "ytaの一言日記",
     "description": "一日に一言だけ残す日記。誇り高きサイヤ人の王子プロデュース。",
-    "inLanguage": "ja"
+    "inLanguage": "ja",
+    "url": "https://diamondwaves60219-maker.github.io/yta-diary/"
   }
   </script>
 </head>
 <body>
   <main class="page">
-    <header class="masthead">
-      <div class="crest" aria-hidden="true">◆</div>
+    <header class="masthead reveal">
+      <div class="crest" aria-hidden="true">
+        <svg viewBox="0 0 24 32" width="18" height="24" fill="none" aria-hidden="true">
+          <path d="M12 1c1.2 5.4-4.8 7.2-4.8 13a4.9 4.9 0 0 0 9.6 0c0-2.2-1-3.7-2.1-5.2-.3 1.5-1 2.4-2 3 .6-3.9-.2-7.8-.7-10.8Z" fill="currentColor" opacity=".92"/>
+          <path d="M12 31c-4.6 0-8-3.2-8-7.6 0-3 1.7-5.1 3.4-7.1C9 14.4 10.5 12.6 11 9.5c2.8 2.2 4.2 4.8 4.2 7.6 1-1 1.7-2.2 2-3.7 1.7 2 2.8 4.1 2.8 6.8 0 6.2-3.4 10.8-8 10.8Z" stroke="currentColor" stroke-width="1.1"/>
+        </svg>
+      </div>
       <h1>ytaの一言日記</h1>
       <p class="subtitle">誇り高きサイヤ人の王子プロデュース</p>
+      <div class="gold-rule" aria-hidden="true"><span></span></div>
       <p class="lead">一日に一言だけ。</p>
+      <nav class="nav" aria-label="ページ内">
+        <a href="#latest">最新の一言</a>
+        <a href="#archive">これまで</a>
+        <a href="#about">この日記について</a>
+      </nav>
     </header>
 
-    <section class="latest" aria-labelledby="latest-heading">
+    <section class="latest reveal" id="latest" aria-labelledby="latest-heading">
       <h2 id="latest-heading">最新の一言</h2>
       <article class="entry entry--latest">
+        <span class="stamp" aria-hidden="true">yta</span>
         <time datetime="2026-12-26">12月26日</time>
         <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
       </article>
     </section>
 
-    <section class="archive" aria-labelledby="archive-heading">
+    <section class="archive reveal" id="archive" aria-labelledby="archive-heading">
       <h2 id="archive-heading">これまでの一言</h2>
       <div id="entries">
-        <!-- JavaScriptが使えない環境でも読めるよう、entries.json と同じ内容をここにも置く -->
-        <article class="entry">
-          <time datetime="2026-12-26">2026年12月26日</time>
-          <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
-        </article>
+        <div class="month-group">
+          <h3 class="month-heading"><time datetime="2026-12">2026年12月</time></h3>
+          <article class="entry">
+            <time datetime="2026-12-26">2026年12月26日</time>
+            <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about reveal" id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">この日記について</h2>
+      <div class="about-card">
+        <p class="about-name">yta</p>
+        <p>その日のことを、一日に一言だけ残す日記です。</p>
+        <p>長くは書かない。けれど、忘れたくない一日は、ちゃんとここに置いておく。</p>
+        <p class="about-sign">誇り高きサイヤ人の王子プロデュース</p>
       </div>
     </section>
 
     <footer class="footer">
+      <div class="gold-rule gold-rule--small" aria-hidden="true"><span></span></div>
       <p>ytaの一言日記</p>
       <p class="footer-sub">誇り高きサイヤ人の王子プロデュース</p>
+      <p class="footer-links">
+        <a href="https://github.com/diamondwaves60219-maker/yta-diary" rel="noopener">GitHub</a>
+      </p>
     </footer>
   </main>
 
   <script>
-    // entries.json を読み、新しい順に表示する。失敗したら静的HTMLのままにする。
-    fetch('entries.json')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var entries = (data.entries || []).slice().sort(function (a, b) {
-          return b.date.localeCompare(a.date);
-        });
-        if (!entries.length) return;
-        var box = document.getElementById('entries');
-        box.textContent = '';
-        entries.forEach(function (e) {
-          var article = document.createElement('article');
-          article.className = 'entry';
-          var time = document.createElement('time');
-          time.dateTime = e.date;
-          var parts = e.date.split('-');
-          time.textContent = Number(parts[0]) + '年' + Number(parts[1]) + '月' + Number(parts[2]) + '日';
-          var p = document.createElement('p');
-          p.textContent = e.text;
-          article.appendChild(time);
-          article.appendChild(p);
-          box.appendChild(article);
-        });
-        var latest = entries[0];
-        var latestBox = document.querySelector('.entry--latest');
-        if (latestBox) {
-          var lt = latestBox.querySelector('time');
-          var lp = latestBox.querySelector('p');
-          var lpParts = latest.date.split('-');
-          lt.dateTime = latest.date;
-          lt.textContent = Number(lpParts[1]) + '月' + Number(lpParts[2]) + '日';
-          lp.textContent = latest.text;
-        }
-      })
-      .catch(function () { /* 静的表示のまま */ });
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealEls = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (items) {
+          items.forEach(function (item) {
+            if (item.isIntersecting) {
+              item.target.classList.add('is-visible');
+              io.unobserve(item.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      }
+
+      function fmtDate(date, withYear) {
+        var p = date.split('-');
+        return (withYear ? Number(p[0]) + '年' : '') + Number(p[1]) + '月' + Number(p[2]) + '日';
+      }
+
+      fetch('entries.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          var entries = (data.entries || []).slice().sort(function (a, b) {
+            return b.date.localeCompare(a.date);
+          });
+          if (!entries.length) return;
+
+          var latest = entries[0];
+          var latestBox = document.querySelector('.entry--latest');
+          if (latestBox) {
+            var lt = latestBox.querySelector('time');
+            var lp = latestBox.querySelector('p');
+            lt.dateTime = latest.date;
+            lt.textContent = fmtDate(latest.date, false);
+            lp.textContent = latest.text;
+          }
+
+          var box = document.getElementById('entries');
+          box.textContent = '';
+          var currentMonth = null;
+          var group = null;
+          entries.forEach(function (e) {
+            var month = e.date.slice(0, 7);
+            if (month !== currentMonth) {
+              currentMonth = month;
+              group = document.createElement('div');
+              group.className = 'month-group';
+              var h = document.createElement('h3');
+              h.className = 'month-heading';
+              var mt = document.createElement('time');
+              mt.dateTime = month;
+              var mp = month.split('-');
+              mt.textContent = Number(mp[0]) + '年' + Number(mp[1]) + '月';
+              h.appendChild(mt);
+              group.appendChild(h);
+              box.appendChild(group);
+            }
+            var article = document.createElement('article');
+            article.className = 'entry';
+            var time = document.createElement('time');
+            time.dateTime = e.date;
+            time.textContent = fmtDate(e.date, true);
+            var p = document.createElement('p');
+            p.textContent = e.text;
+            article.appendChild(time);
+            article.appendChild(p);
+            group.appendChild(article);
+          });
+        })
+        .catch(function () { /* 静的表示のまま */ });
+    })();
   </script>
 </body>
 </html>
