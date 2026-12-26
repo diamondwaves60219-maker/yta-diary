@@ -1,0 +1,156 @@
+:root {
+  --paper: #f7f2e7;
+  --paper-soft: #fbf8f1;
+  --ink: #26313d;
+  --muted: #7a7f76;
+  --deep-blue: #17365d;
+  --gold: #b08d3e;
+  --line: #ddd2bd;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(176, 141, 62, 0.14), transparent 55%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho",
+    "Noto Serif JP", "MS PMincho", serif;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(56px, 10vw, 110px) clamp(24px, 6vw, 48px) 72px;
+}
+
+/* 見出し */
+.masthead {
+  text-align: center;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.crest {
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.6em;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 7vw, 52px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--deep-blue);
+}
+
+.subtitle {
+  margin: 18px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.32em;
+  color: var(--gold);
+}
+
+.lead {
+  margin: 40px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* セクション */
+section { padding: 56px 0 8px; }
+
+h2 {
+  margin: 0 0 36px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  color: var(--gold);
+  text-align: center;
+}
+
+h2::before,
+h2::after {
+  content: "—";
+  margin: 0 14px;
+  color: var(--line);
+}
+
+/* 一言 */
+.entry {
+  padding: 28px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry time {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.entry p {
+  margin: 0;
+  font-size: clamp(19px, 4.4vw, 23px);
+  line-height: 2;
+}
+
+.entry--latest {
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--deep-blue);
+  padding: clamp(32px, 7vw, 52px) clamp(24px, 6vw, 44px);
+  text-align: center;
+}
+
+.entry--latest time {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.entry--latest p {
+  font-size: clamp(22px, 5.4vw, 30px);
+  line-height: 1.95;
+  color: var(--deep-blue);
+}
+
+/* フッター */
+.footer {
+  margin-top: 72px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+}
+
+.footer p { margin: 4px 0; }
+
+.footer-sub {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101826;
+    --paper-soft: #16213a;
+    --ink: #e8e2d2;
+    --muted: #9aa3ad;
+    --deep-blue: #c9d8ee;
+    --gold: #c9a45c;
+    --line: #2c3a55;
+  }
+}

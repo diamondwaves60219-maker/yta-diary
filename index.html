@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ytaの一言日記｜誇り高きサイヤ人の王子プロデュース</title>
+  <meta name="description" content="ytaの一言日記。神社と美術展と、少し先の予定を、一日に一言だけ残す静かな日記。誇り高きサイヤ人の王子プロデュース。">
+  <meta name="robots" content="index,follow">
+  <!-- 公開URLが決まったら canonical と og:url を実際のアドレスに書き換える -->
+  <link rel="canonical" href="https://diamondwaves60219-maker.github.io/yta-diary/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ytaの一言日記">
+  <meta property="og:title" content="ytaの一言日記">
+  <meta property="og:description" content="一日に一言だけ。誇り高きサイヤ人の王子プロデュース。">
+  <meta property="og:url" content="https://diamondwaves60219-maker.github.io/yta-diary/">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ytaの一言日記">
+  <meta name="twitter:description" content="一日に一言だけ。誇り高きサイヤ人の王子プロデュース。">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "ytaの一言日記",
+    "description": "一日に一言だけ残す日記。誇り高きサイヤ人の王子プロデュース。",
+    "inLanguage": "ja"
+  }
+  </script>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="crest" aria-hidden="true">◆</div>
+      <h1>ytaの一言日記</h1>
+      <p class="subtitle">誇り高きサイヤ人の王子プロデュース</p>
+      <p class="lead">一日に一言だけ。<br>神社と美術展と、少し先の予定のあいだに。</p>
+    </header>
+
+    <section class="latest" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">最新の一言</h2>
+      <article class="entry entry--latest">
+        <time datetime="2026-12-26">12月26日</time>
+        <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
+      </article>
+    </section>
+
+    <section class="archive" aria-labelledby="archive-heading">
+      <h2 id="archive-heading">これまでの一言</h2>
+      <div id="entries">
+        <!-- JavaScriptが使えない環境でも読めるよう、entries.json と同じ内容をここにも置く -->
+        <article class="entry">
+          <time datetime="2026-12-26">2026年12月26日</time>
+          <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>ytaの一言日記</p>
+      <p class="footer-sub">誇り高きサイヤ人の王子プロデュース</p>
+    </footer>
+  </main>
+
+  <script>
+    // entries.json を読み、新しい順に表示する。失敗したら静的HTMLのままにする。
+    fetch('entries.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) {
+        var entries = (data.entries || []).slice().sort(function (a, b) {
+          return b.date.localeCompare(a.date);
+        });
+        if (!entries.length) return;
+        var box = document.getElementById('entries');
+        box.textContent = '';
+        entries.forEach(function (e) {
+          var article = document.createElement('article');
+          article.className = 'entry';
+          var time = document.createElement('time');
+          time.dateTime = e.date;
+          var parts = e.date.split('-');
+          time.textContent = Number(parts[0]) + '年' + Number(parts[1]) + '月' + Number(parts[2]) + '日';
+          var p = document.createElement('p');
+          p.textContent = e.text;
+          article.appendChild(time);
+          article.appendChild(p);
+          box.appendChild(article);
+        });
+        var latest = entries[0];
+        var latestBox = document.querySelector('.entry--latest');
+        if (latestBox) {
+          var lt = latestBox.querySelector('time');
+          var lp = latestBox.querySelector('p');
+          var lpParts = latest.date.split('-');
+          lt.dateTime = latest.date;
+          lt.textContent = Number(lpParts[1]) + '月' + Number(lpParts[2]) + '日';
+          lp.textContent = latest.text;
+        }
+      })
+      .catch(function () { /* 静的表示のまま */ });
+  </script>
+</body>
+</html>
