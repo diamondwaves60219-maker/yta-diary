@@ -297,6 +297,7 @@
           body.textContent = f.text;
           fortuneCard.appendChild(body);
         }
+        if (f.birth_flower) { var bp=document.createElement('p'); bp.textContent='今日の誕生花：'+f.birth_flower+(f.flower_language?'（花言葉：'+f.flower_language+'）':''); fortuneCard.appendChild(bp); }
         var lucky = [];
         if (f.lucky_number != null && f.lucky_number !== '') lucky.push('ラッキーナンバー：' + f.lucky_number);
         if (f.lucky_color) lucky.push('ラッキーカラー：' + f.lucky_color);
