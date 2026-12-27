@@ -311,7 +311,7 @@
           fortuneCard.appendChild(lp);
         }
       }
-      fetch('fortune.json')
+      fetch('fortune.json?v=20261227')
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) {
           var list = Array.isArray(data) ? data : (data.fortunes || (data.date ? [data] : []));
