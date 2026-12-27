@@ -350,6 +350,7 @@
   </script>
 
 <script>
+function speakPhrase(t){var u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u);}
 function setupDateCard(selectId,cardId,file,render){
  var sel=document.getElementById(selectId),card=document.getElementById(cardId); if(!sel||!card)return;
  fetch(file+'?v='+Date.now()).then(r=>r.json()).then(list=>{
@@ -359,7 +360,7 @@ function setupDateCard(selectId,cardId,file,render){
   sel.addEventListener('change',show); show();
  }).catch(()=>{});
 }
-setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
+setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
 </script>
 </body>
