@@ -73,6 +73,13 @@
 
     <section class="fortune reveal" id="fortune" data-category="fortune" aria-labelledby="fortune-heading">
       <h2 id="fortune-heading">誇り高き今日の運勢</h2>
+      <div class="date-picker">
+        <label for="fortune-date-select">日付を選ぶ</label>
+        <select id="fortune-date-select" aria-label="運勢の日付を選ぶ">
+          <option value="2026-12-27">2026年12月27日</option>
+        </select>
+        <p class="date-picker-note" id="fortune-date-note" aria-live="polite"></p>
+      </div>
       <div class="about-card" id="fortune-card">
         <p class="about-name">12月27日のおみくじ　大吉</p>
         <p>今日は「一手」を打つのに向いた日だ。勢い任せではなく、最後に一度だけ確認してから進め。そこを丁寧にやれば、流れは貴様の味方をするだろう。</p>
@@ -89,7 +96,8 @@
       </div>
     </section>
 
-    <footer class="footer">
+    <div class="hana-silhouette" aria-hidden="true" style="color:var(--amethyst);opacity:.85;margin:18px 0"><svg viewBox="0 0 270 95" width="270" height="95" fill="currentColor" aria-hidden="true"><g transform="translate(20,28)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(58,20)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(96,24)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(134,16)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(172,22)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(210,18)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g><g transform="translate(248,26)"><circle cx="0" cy="8" r="7"/><path d="M-8 90 L-6 28 Q0 20 6 28 L8 90 L3 90 L1 48 L-1 48 L-3 90 Z"/></g></svg></div>
+      <footer class="footer">
       <div class="gold-rule gold-rule--small" aria-hidden="true"><span></span></div>
       <p>ytaの一言日記</p>
       <p class="footer-sub">誇りは、静かに積み上がる</p>
@@ -229,6 +237,61 @@
             group.appendChild(article);
           });
           applyDateFilter();
+        })
+        .catch(function () { /* 静的表示のまま */ });
+
+      var fortuneSelect = document.getElementById('fortune-date-select');
+      var fortuneNote = document.getElementById('fortune-date-note');
+      var fortuneCard = document.getElementById('fortune-card');
+      function renderFortune(f) {
+        if (!fortuneCard || !f) return;
+        fortuneCard.textContent = '';
+        var head = document.createElement('p');
+        head.className = 'about-name';
+        head.textContent = (f.title || fmtDate(f.date, false) + 'の運勢') + (f.result ? '　' + f.result : '');
+        fortuneCard.appendChild(head);
+        if (f.text) {
+          var body = document.createElement('p');
+          body.textContent = f.text;
+          fortuneCard.appendChild(body);
+        }
+        var lucky = [];
+        if (f.lucky_number != null && f.lucky_number !== '') lucky.push('ラッキーナンバー：' + f.lucky_number);
+        if (f.lucky_color) lucky.push('ラッキーカラー：' + f.lucky_color);
+        if (f.lucky_item) lucky.push('ラッキーアイテム：' + f.lucky_item);
+        if (lucky.length) {
+          var lp = document.createElement('p');
+          lucky.forEach(function (line, i) {
+            if (i) lp.appendChild(document.createElement('br'));
+            lp.appendChild(document.createTextNode(line));
+          });
+          fortuneCard.appendChild(lp);
+        }
+      }
+      fetch('fortune.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+          var list = Array.isArray(data) ? data : (data.fortunes || (data.date ? [data] : []));
+          list = list.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
+          if (!list.length || !fortuneSelect) return;
+          fortuneSelect.textContent = '';
+          list.forEach(function (f) {
+            var option = document.createElement('option');
+            option.value = f.date;
+            option.textContent = fmtDate(f.date, true);
+            fortuneSelect.appendChild(option);
+          });
+          fortuneSelect.value = list[0].date;
+          renderFortune(list[0]);
+          fortuneSelect.addEventListener('change', function () {
+            var chosen = list.filter(function (f) { return f.date === fortuneSelect.value; })[0];
+            if (chosen) {
+              renderFortune(chosen);
+              if (fortuneNote) fortuneNote.textContent = fmtDate(chosen.date, true) + 'の運勢を表示しています。';
+            } else if (fortuneNote) {
+              fortuneNote.textContent = 'その日の運勢はまだありません。';
+            }
+          });
         })
         .catch(function () { /* 静的表示のまま */ });
     })();
