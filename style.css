@@ -33,7 +33,7 @@ body {
 
 /* 見出し */
 .masthead {
-  text-align: center;
+  text-align: left;
   padding-bottom: 56px;
   border-bottom: 1px solid var(--line);
 }
@@ -75,7 +75,7 @@ h2 {
   font-weight: 600;
   letter-spacing: 0.36em;
   color: var(--gold);
-  text-align: center;
+  text-align: left;
 }
 
 h2::before,
@@ -110,7 +110,7 @@ h2::after {
   border: 1px solid var(--line);
   border-top: 3px solid var(--amethyst);
   padding: clamp(32px, 7vw, 52px) clamp(24px, 6vw, 44px);
-  text-align: center;
+  text-align: left;
 }
 
 .entry--latest time {
@@ -129,7 +129,7 @@ h2::after {
   margin-top: 72px;
   padding-top: 36px;
   border-top: 1px solid var(--line);
-  text-align: center;
+  text-align: left;
   color: var(--muted);
   font-size: 14px;
   letter-spacing: 0.18em;
@@ -178,7 +178,7 @@ h2::after {
 .month-group:first-child{margin-top:0;}
 .month-heading{margin:0 0 8px;font-size:15px;font-weight:600;letter-spacing:.3em;color:var(--amethyst);}
 .month-heading::after{content:"";display:block;width:42px;height:2px;margin-top:10px;background:var(--gold);}
-.about-card{background:var(--paper-soft);border:1px solid var(--line);padding:clamp(30px,6vw,46px);text-align:center;box-shadow:0 14px 36px rgba(91,58,142,.08);}
+.about-card{background:var(--paper-soft);border:1px solid var(--line);padding:clamp(30px,6vw,46px);text-align:left;box-shadow:0 14px 36px rgba(91,58,142,.08);}
 .about-card p{margin:0 0 16px;font-size:16px;}
 .about-name{font-size:22px !important;letter-spacing:.34em;color:var(--amethyst);}
 .about-sign{margin:26px 0 0 !important;font-size:12px !important;letter-spacing:.3em;color:var(--gold);}
