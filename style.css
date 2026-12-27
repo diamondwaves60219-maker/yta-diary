@@ -18,8 +18,7 @@ body {
     radial-gradient(circle at 50% -10%, rgba(147, 112, 199, 0.28), transparent 55%),
     var(--paper);
   color: var(--ink);
-  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho",
-    "Noto Serif JP", "MS PMincho", serif;
+  font-family: "Yuji Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif;
   line-height: 1.9;
   letter-spacing: 0.04em;
   -webkit-font-smoothing: antialiased;
