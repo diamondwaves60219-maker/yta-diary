@@ -231,3 +231,6 @@ h2::before{margin-left:0}
 .footer{margin-top:34px}
 .footer-sub{font-size:13px;letter-spacing:.18em}
 @media(prefers-color-scheme:dark){:root{--deep:#d6c2f5;--amethyst-soft:#24183d;--shadow:0 18px 45px rgba(0,0,0,.25)}}
+
+/* 読みやすい改行 */
+p, li, .entry-text, .fortune-text { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
