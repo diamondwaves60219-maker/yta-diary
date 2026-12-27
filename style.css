@@ -164,10 +164,10 @@ h2::after {
 }
 .crest { color: var(--amethyst); letter-spacing: 0; }
 .crest svg { display: inline-block; filter: drop-shadow(0 2px 6px rgba(147,112,199,.35)); }
-.gold-rule { display:flex; align-items:center; gap:14px; max-width:280px; margin:30px auto 0; }
+.gold-rule { display:flex; align-items:center; gap:14px; max-width:280px; margin:30px 0 0; }
 .gold-rule::before,.gold-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
 .gold-rule span{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);flex:none;}
-.gold-rule--small{max-width:200px;margin:0 auto 28px;}
+.gold-rule--small{max-width:200px;margin:0 0 28px;}
 .nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 28px;margin-top:34px;font-size:13px;letter-spacing:.22em;}
 .nav a{color:var(--muted);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s;}
 .nav a:hover,.nav a:focus-visible{color:var(--amethyst);border-bottom-color:var(--gold);}
@@ -185,3 +185,17 @@ h2::after {
 .footer-links{margin-top:18px !important;font-size:13px;}
 .footer-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;}
 .footer-links a:hover{color:var(--amethyst);border-bottom-color:var(--gold);}
+
+/* カテゴリーと日付選択 */
+.nav{justify-content:flex-start;}
+.category-tab{appearance:none;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);cursor:pointer;font:inherit;font-size:13px;letter-spacing:.14em;padding:7px 16px;text-align:left;transition:color .25s,border-color .25s,background .25s;}
+.category-tab:hover,.category-tab:focus-visible{color:var(--amethyst);border-color:var(--amethyst);outline:none;}
+.category-tab.is-active{background:var(--amethyst);border-color:var(--amethyst);color:var(--paper-soft);}
+.date-picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 36px;text-align:left;}
+.date-picker label{font-size:13px;letter-spacing:.22em;color:var(--gold);}
+.date-picker select{background:var(--paper-soft);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:14px;letter-spacing:.08em;padding:8px 38px 8px 16px;text-align:left;cursor:pointer;}
+.date-picker select:focus-visible{border-color:var(--amethyst);outline:2px solid var(--line);outline-offset:2px;}
+.date-picker-note{flex-basis:100%;margin:0;font-size:13px;color:var(--muted);letter-spacing:.1em;}
+.date-picker-note:empty{display:none;}
+.is-hidden{display:none !important;}
+.entry.is-selected{background:var(--paper-soft);border:1px solid var(--amethyst);border-left:3px solid var(--amethyst);padding-left:20px;padding-right:20px;box-shadow:0 14px 36px rgba(91,58,142,.10);}

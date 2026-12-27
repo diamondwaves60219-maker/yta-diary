@@ -43,14 +43,36 @@
       <p class="subtitle">誇り高きサイヤ人の王子プロデュース</p>
       <div class="gold-rule" aria-hidden="true"><span></span></div>
       <p class="lead">一日に一言だけ。</p>
-      <nav class="nav" aria-label="ページ内">
-        <a href="#fortune">今日の運勢</a>
-        <a href="#archive">これまで</a>
-        <a href="#about">この日記について</a>
+      <nav class="nav category-tabs" aria-label="カテゴリー">
+        <button type="button" class="category-tab is-active" data-category="all" aria-pressed="true">すべて</button>
+        <button type="button" class="category-tab" data-category="archive" aria-pressed="false">これまでの日々</button>
+        <button type="button" class="category-tab" data-category="fortune" aria-pressed="false">今日の運勢</button>
+        <button type="button" class="category-tab" data-category="about" aria-pressed="false">この日記について</button>
       </nav>
     </header>
 
-    <section class="fortune reveal" id="fortune" aria-labelledby="fortune-heading">
+    <section class="archive reveal" id="archive" data-category="archive" aria-labelledby="archive-heading">
+      <h2 id="archive-heading">これまでの日々</h2>
+      <div class="date-picker">
+        <label for="date-select">日付を選ぶ</label>
+        <select id="date-select" aria-label="日記の日付を選ぶ">
+          <option value="">すべての日付</option>
+          <option value="2026-12-26">2026年12月26日</option>
+        </select>
+        <p class="date-picker-note" id="date-picker-note" aria-live="polite"></p>
+      </div>
+      <div id="entries">
+        <div class="month-group">
+          <h3 class="month-heading"><time datetime="2026-12">2026年12月</time></h3>
+          <article class="entry" data-date="2026-12-26">
+            <time datetime="2026-12-26">2026年12月26日</time>
+            <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fortune reveal" id="fortune" data-category="fortune" aria-labelledby="fortune-heading">
       <h2 id="fortune-heading">今日の運勢</h2>
       <div class="about-card" id="fortune-card">
         <p class="about-name">12月27日のおみくじ　大吉</p>
@@ -59,20 +81,7 @@
       </div>
     </section>
 
-    <section class="archive reveal" id="archive" aria-labelledby="archive-heading">
-      <h2 id="archive-heading">これまでの一言</h2>
-      <div id="entries">
-        <div class="month-group">
-          <h3 class="month-heading"><time datetime="2026-12">2026年12月</time></h3>
-          <article class="entry">
-            <time datetime="2026-12-26">2026年12月26日</time>
-            <p>神社を調べ過ぎて、一覧にまとめてもらった。1月の俺は忙しい。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about reveal" id="about" aria-labelledby="about-heading">
+    <section class="about reveal" id="about" data-category="about" aria-labelledby="about-heading">
       <h2 id="about-heading">この日記について</h2>
       <div class="about-card">
         <p class="about-name">yta</p>
@@ -113,6 +122,72 @@
         return (withYear ? Number(p[0]) + '年' : '') + Number(p[1]) + '月' + Number(p[2]) + '日';
       }
 
+
+      var categoryTabs = document.querySelectorAll('.category-tab');
+      var categorySections = document.querySelectorAll('section[data-category]');
+      function setCategory(name, scroll) {
+        categoryTabs.forEach(function (tab) {
+          var active = tab.dataset.category === name;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        categorySections.forEach(function (section) {
+          var show = name === 'all' || section.dataset.category === name;
+          section.classList.toggle('is-hidden', !show);
+          if (show) section.classList.add('is-visible');
+        });
+        if (scroll && name !== 'all') {
+          var target = document.getElementById(name);
+          if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+      categoryTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { setCategory(tab.dataset.category, true); });
+      });
+
+      var dateSelect = document.getElementById('date-select');
+      var dateNote = document.getElementById('date-picker-note');
+      function applyDateFilter() {
+        var chosen = dateSelect.value;
+        var found = null;
+        document.querySelectorAll('#entries .entry').forEach(function (entry) {
+          var match = !chosen || entry.dataset.date === chosen;
+          entry.classList.toggle('is-hidden', !match);
+          entry.classList.toggle('is-selected', !!chosen && match);
+          if (chosen && match) found = entry;
+        });
+        document.querySelectorAll('#entries .month-group').forEach(function (group) {
+          var anyVisible = group.querySelector('.entry:not(.is-hidden)');
+          group.classList.toggle('is-hidden', !anyVisible);
+        });
+        if (dateNote) {
+          dateNote.textContent = chosen
+            ? (found ? fmtDate(chosen, true) + 'の一言を表示しています。' : 'その日の一言はまだありません。')
+            : '';
+        }
+        if (found) {
+          setCategory('archive', false);
+          found.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        }
+      }
+      function populateDateSelect(entries) {
+        var chosen = dateSelect.value;
+        dateSelect.textContent = '';
+        var all = document.createElement('option');
+        all.value = '';
+        all.textContent = 'すべての日付';
+        dateSelect.appendChild(all);
+        entries.forEach(function (e) {
+          var option = document.createElement('option');
+          option.value = e.date;
+          option.textContent = fmtDate(e.date, true);
+          dateSelect.appendChild(option);
+        });
+        dateSelect.value = chosen;
+        applyDateFilter();
+      }
+      if (dateSelect) dateSelect.addEventListener('change', applyDateFilter);
+
       fetch('entries.json')
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) {
@@ -121,15 +196,8 @@
           });
           if (!entries.length) return;
 
-          var latest = entries[0];
-          var latestBox = document.querySelector('.entry--latest');
-          if (latestBox) {
-            var lt = latestBox.querySelector('time');
-            var lp = latestBox.querySelector('p');
-            lt.dateTime = latest.date;
-            lt.textContent = fmtDate(latest.date, false);
-            lp.textContent = latest.text;
-          }
+
+          populateDateSelect(entries);
 
           var box = document.getElementById('entries');
           box.textContent = '';
@@ -153,6 +221,7 @@
             }
             var article = document.createElement('article');
             article.className = 'entry';
+            article.dataset.date = e.date;
             var time = document.createElement('time');
             time.dateTime = e.date;
             time.textContent = fmtDate(e.date, true);
@@ -162,6 +231,7 @@
             article.appendChild(p);
             group.appendChild(article);
           });
+          applyDateFilter();
         })
         .catch(function () { /* 静的表示のまま */ });
     })();
