@@ -104,7 +104,8 @@
 
     <section class="phrase reveal" id="phrase" data-category="phrase" aria-labelledby="phrase-heading">
       <h2 id="phrase-heading">誇り高き英会話ワンフレーズ</h2>
-      <div class="about-card">
+      <div class="date-picker"><label for="phrase-date-select">日付を選ぶ</label><select id="phrase-date-select"><option value="2026-12-27">2026年12月27日</option><option value="2026-12-26">2026年12月26日</option></select></div>
+      <div class="about-card" id="phrase-card">
         <p class="about-name">12月27日のワンフレーズ</p>
         <p><strong>Keep your chin up.</strong></p>
         <p>意味：元気を出して。顔を上げて、前を向こう。</p>
@@ -114,7 +115,8 @@
 
     <section class="training reveal" id="training" data-category="training" aria-labelledby="training-heading">
       <h2 id="training-heading">誇り高き全集中トレーニング</h2>
-      <div class="about-card">
+      <div class="date-picker"><label for="training-date-select">日付を選ぶ</label><select id="training-date-select"><option value="2026-12-27">2026年12月27日</option><option value="2026-12-26">2026年12月26日</option></select></div>
+      <div class="about-card" id="training-card">
         <p class="about-name">12月27日のトレーニング</p>
         <p><strong>骨盤底筋トレーニング</strong></p>
         <p>お尻の穴をキュッと締めて5秒キープ、ゆっくり緩める。これを10回、1日3セット。</p>
@@ -344,5 +346,19 @@
         .catch(function () { /* 静的表示のまま */ });
     })();
   </script>
+
+<script>
+function setupDateCard(selectId,cardId,file,render){
+ var sel=document.getElementById(selectId),card=document.getElementById(cardId); if(!sel||!card)return;
+ fetch(file+'?v='+Date.now()).then(r=>r.json()).then(list=>{
+  list=list.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  sel.innerHTML=list.map(x=>'<option value="'+x.date+'">'+x.date.replace(/-/g,'/')+'</option>').join('');
+  function show(){var x=list.find(y=>y.date===sel.value)||list[0]; card.innerHTML=render(x);}
+  sel.addEventListener('change',show); show();
+ }).catch(()=>{});
+}
+setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
+setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
+</script>
 </body>
 </html>
