@@ -48,7 +48,7 @@ body {
 h1 {
   font-family: "Yuji Syuku", "Hiragino Mincho ProN", serif;
   margin: 0;
-  font-size: clamp(28px, 6vw, 44px);
+  font-size: clamp(27px, 5.8vw, 42px);
   white-space: nowrap;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -242,7 +242,7 @@ h1, h2, h3 { white-space: nowrap; }
   .masthead { padding-bottom: 32px; }
   .masthead-main { gap: 14px; }
   .prince-silhouette { width: 72px; }
-  h1 { font-size: clamp(22px, 6.2vw, 30px); letter-spacing: .06em; }
+  h1 { font-size: clamp(21px, 6vw, 29px); letter-spacing: .06em; }
   .subtitle { font-size: 12px; letter-spacing: .18em; }
   .lead { margin-top: 24px; font-size: 15px; }
   .nav { display: flex; flex-wrap: wrap; gap: 8px; }
