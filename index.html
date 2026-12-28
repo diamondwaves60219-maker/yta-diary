@@ -337,7 +337,9 @@
             var p = document.createElement('p');
             p.textContent = e.text;
             article.appendChild(time);
+            if (e.title) { var th=document.createElement('h3'); th.textContent=e.title; article.appendChild(th); }
             article.appendChild(p);
+            if (e.image) { var im=document.createElement('img'); im.src=e.image; im.alt='若い女の子が着てそうな服のイメージ'; im.style.maxWidth='100%'; im.style.height='auto'; article.appendChild(im); }
             group.appendChild(article);
           });
           applyDateFilter();
