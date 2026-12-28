@@ -90,26 +90,29 @@
       <div class="date-picker">
         <label for="fortune-date-select">日付を選ぶ</label>
         <select id="fortune-date-select" aria-label="運勢の日付を選ぶ">
+          <option value="2026-12-28">2026年12月28日</option>
           <option value="2026-12-27">2026年12月27日</option>
+          <option value="2026-12-26">2026年12月26日</option>
         </select>
         <p class="date-picker-note" id="fortune-date-note" aria-live="polite"></p>
       </div>
       <div class="about-card" id="fortune-card">
-        <p class="about-name">12月27日のおみくじ　大吉</p>
-        <p>今日は「一手」を打つのに向いた日だ。勢い任せではなく、最後に一度だけ確認してから進め。そこを丁寧にやれば、流れは貴様の味方をするだろう。</p>
-        <p>今日の誕生花：梅（花言葉：高潔、忍耐）</p>
-        <p>ラッキーナンバー：7<br>ラッキーカラー：深い青と金<br>ラッキーアイテム：温かい飲み物</p>
+        <p class="about-name">12月28日のタロット　太陽（正位置）</p>
+        <p>引いた札は「太陽」。年の瀬の忙しさの中でも、顔を上げて笑える一手がある日だ。片付けも準備も、一つ終えるごとに流れが明るくなる。焦らず、貴様らしく堂々と進め。</p>
+        <p>今日の誕生花：ロウバイ（蝋梅）（花言葉：慈しみ、先導、ゆかしさ）</p>
+        <p>ラッキーナンバー：8<br>ラッキーカラー：アメジスト紫<br>ラッキーアイテム：手帳</p>
       </div>
     </section>
 
     <section class="phrase reveal" id="phrase" data-category="phrase" aria-labelledby="phrase-heading">
       <h2 id="phrase-heading">誇り高き英会話ワンフレーズ</h2>
-      <div class="date-picker"><label for="phrase-date-select">日付を選ぶ</label><select id="phrase-date-select"><option value="2026-12-27">2026年12月27日</option><option value="2026-12-26">2026年12月26日</option></select></div>
+      <div class="date-picker"><label for="phrase-date-select">日付を選ぶ</label><select id="phrase-date-select"><option value="2026-12-28">2026年12月28日</option><option value="2026-12-27">2026年12月27日</option><option value="2026-12-26">2026年12月26日</option></select></div>
       <div class="about-card" id="phrase-card">
-        <p class="about-name">12月27日のワンフレーズ</p>
-        <p><strong>Keep your chin up.</strong></p>
-        <p>意味：元気を出して。顔を上げて、前を向こう。</p>
-        <p>例：Keep your chin up. Tomorrow is another day.<br>元気を出して。明日はまた新しい一日だ。</p>
+        <p class="about-name">12月28日のワンフレーズ</p>
+        <p><strong>Take it one step at a time.</strong></p>
+        <p><button type="button" onclick="speakPhrase('Take it one step at a time.')">音声を聞く</button></p>
+        <p>意味：一歩ずつ進もう。焦らず、一つずつやっていこう。</p>
+        <p>例：Take it one step at a time. You don't have to finish everything today.<br>一歩ずつ進もう。今日すべてを終えなくても大丈夫だ。</p>
       </div>
     </section>
 
@@ -153,7 +156,7 @@
       <p>ytaの誇り高きROSE PARTY</p>
       <p class="footer-sub">誇りは、静かに積み上がる。</p>
     </footer>
-  <section class="about reveal"><h2>コメントといいね</h2><div class="about-card"><p>GitHubアカウントでコメント・リアクションができるぞ。</p><script src="https://giscus.app/client.js" data-repo="diamondwaves60219-maker/yta-diary" data-repo-id="R_kgDOWinSgw" data-category="General" data-category-id="DIC_kwDOWinSg84DOiQl" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ja" data-loading="lazy" crossorigin="anonymous" async></script></div></section>
+  <section class="about reveal"><h2>コメントといいね</h2><div class="about-card"><p>GitHubアカウントでコメント・リアクションができるぞ。</p><script src="https://giscus.app/client.js" data-repo="diamondwaves60219-maker/yta-diary" data-repo-id="R_kgDOWinSgw" data-category="General" data-category-id="" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="ja" crossorigin="anonymous" async></script></div></section>
 </main>
 
   <script>
@@ -321,7 +324,7 @@
           fortuneCard.appendChild(lp);
         }
       }
-      fetch('fortune.json?v=20261227')
+      fetch('fortune.json?v=20261228')
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) {
           var list = Array.isArray(data) ? data : (data.fortunes || (data.date ? [data] : []));
