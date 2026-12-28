@@ -156,7 +156,7 @@
       <p>ytaの誇り高きROSE PARTY</p>
       <p class="footer-sub">誇りは、静かに積み上がる。</p>
     </footer>
-  <section class="about reveal"><h2>コメントといいね</h2><div class="about-card"><p>GitHubアカウントでコメント・リアクションができるぞ。</p><script src="https://giscus.app/client.js" data-repo="diamondwaves60219-maker/yta-diary" data-repo-id="R_kgDOWinSgw" data-category="General" data-category-id="DIC_kwDOWinSg84DOiQl" data-mapping="specific" data-term="日記全体" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="ja" data-loading="lazy" crossorigin="anonymous" async></script></div></section>
+  
 </main>
 
   <script>
@@ -289,6 +289,14 @@
             p.textContent = e.text;
             article.appendChild(time);
             article.appendChild(p);
+            var gc=document.createElement('div');gc.className='giscus-entry';
+            var sc=document.createElement('script');sc.src='https://giscus.app/client.js';
+            sc.dataset.repo='diamondwaves60219-maker/yta-diary';sc.dataset.repoId='R_kgDOWinSgw';
+            sc.dataset.category='General';sc.dataset.categoryId='DIC_kwDOWinSg84DOiQl';
+            sc.dataset.mapping='specific';sc.dataset.term=e.date;sc.dataset.strict='0';
+            sc.dataset.reactionsEnabled='1';sc.dataset.emitMetadata='0';sc.dataset.inputPosition='bottom';
+            sc.dataset.theme='preferred_color_scheme';sc.dataset.lang='ja';sc.dataset.loading='lazy';
+            sc.crossOrigin='anonymous';sc.async=true;gc.appendChild(sc);article.appendChild(gc);
             group.appendChild(article);
           });
           applyDateFilter();
