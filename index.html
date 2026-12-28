@@ -131,7 +131,8 @@
 
     <section class="phrase reveal" id="adult-phrase" data-category="adult-phrase" aria-labelledby="adult-phrase-heading">
       <h2 id="adult-phrase-heading">誇り高き大人でえちちな英会話</h2>
-      <div class="about-card">
+      <div class="date-picker"><label for="adult-date-select">日付を選ぶ</label><select id="adult-date-select"></select></div>
+      <div class="about-card" id="adult-card">
         <p class="about-name">12月28日</p>
         <p><strong>Come closer.</strong></p>
         <p><button type="button" onclick="speakPhrase('Come closer.')">音声を聞く</button></p>
@@ -161,7 +162,8 @@
 
     <section class="about reveal" id="art" data-category="art" aria-labelledby="art-heading">
       <h2 id="art-heading">誇り高き美術トリビア</h2>
-      <div class="about-card">
+      <div class="date-picker"><label for="art-date-select">日付を選ぶ</label><select id="art-date-select"></select></div>
+      <div class="about-card" id="art-card">
         <p class="about-name">12月28日</p>
         <p><strong>フェルメール『真珠の耳飾りの少女』</strong></p><p>真珠は白い絵具の点と影だけで光って見える。描き込まないからこそ、目が補って輝く。</p>
         <p class="about-name">12月27日</p>
@@ -416,6 +418,8 @@ function setupDateCard(selectId,cardId,file,render){
  }).catch(()=>{});
 }
 setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
+setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
+setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p>');
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
 </script>
 </body>
