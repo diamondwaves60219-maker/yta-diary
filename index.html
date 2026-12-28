@@ -289,14 +289,6 @@
             p.textContent = e.text;
             article.appendChild(time);
             article.appendChild(p);
-            var gc=document.createElement('details');gc.className='giscus-entry';var sm=document.createElement('summary');sm.textContent='いいね・コメント';gc.appendChild(sm);
-            var sc=document.createElement('script');sc.src='https://giscus.app/client.js';
-            sc.dataset.repo='diamondwaves60219-maker/yta-diary';sc.dataset.repoId='R_kgDOWinSgw';
-            sc.dataset.category='General';sc.dataset.categoryId='DIC_kwDOWinSg84DOiQl';
-            sc.dataset.mapping='specific';sc.dataset.term=e.date;sc.dataset.strict='0';
-            sc.dataset.reactionsEnabled='1';sc.dataset.emitMetadata='0';sc.dataset.inputPosition='bottom';
-            sc.dataset.theme='preferred_color_scheme';sc.dataset.lang='ja';sc.dataset.loading='lazy';
-            sc.crossOrigin='anonymous';sc.async=true;gc.appendChild(sc);article.appendChild(gc);
             group.appendChild(article);
           });
           applyDateFilter();
