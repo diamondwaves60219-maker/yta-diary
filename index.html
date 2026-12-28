@@ -289,7 +289,7 @@
             p.textContent = e.text;
             article.appendChild(time);
             article.appendChild(p);
-            var gc=document.createElement('div');gc.className='giscus-entry';
+            var gc=document.createElement('details');gc.className='giscus-entry';var sm=document.createElement('summary');sm.textContent='いいね・コメント';gc.appendChild(sm);
             var sc=document.createElement('script');sc.src='https://giscus.app/client.js';
             sc.dataset.repo='diamondwaves60219-maker/yta-diary';sc.dataset.repoId='R_kgDOWinSgw';
             sc.dataset.category='General';sc.dataset.categoryId='DIC_kwDOWinSg84DOiQl';
