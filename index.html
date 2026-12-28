@@ -56,6 +56,7 @@
         <button type="button" class="category-tab" data-category="adult-phrase" aria-pressed="false">誇り高き大人でえちちな英会話</button>
         <button type="button" class="category-tab" data-category="training" aria-pressed="false">誇り高き全集中トレーニング</button>
         <button type="button" class="category-tab" data-category="art" aria-pressed="false">誇り高き美術トリビア</button>
+        <button type="button" class="category-tab" data-category="shrine" aria-pressed="false">誇り高き神社・仏閣紹介</button>
         <button type="button" class="category-tab" data-category="about" aria-pressed="false">誇り高きROSE PARTYとは</button>
         <button type="button" class="category-tab" data-category="profile" aria-pressed="false">誇り高き自己紹介</button>
       </nav>
@@ -173,6 +174,12 @@
       </div>
     </section>
 
+    <section class="about reveal" id="shrine" data-category="shrine" aria-labelledby="shrine-heading">
+      <h2 id="shrine-heading">誇り高き神社・仏閣紹介</h2>
+      <div class="date-picker"><label for="shrine-date-select">日付を選ぶ</label><select id="shrine-date-select"></select></div>
+      <div class="about-card" id="shrine-card"></div>
+    </section>
+
     <section class="about reveal" id="about" data-category="about" aria-labelledby="about-heading">
       <h2 id="about-heading">誇り高きROSE PARTYとは</h2>
       <div class="about-card">
@@ -185,6 +192,7 @@
         <p>フン、「誇り高き大人でえちちな英会話」も置いておく。大人の余裕と色気を、短い一言で刻むためだ。使う時は相手を敬い、誇り高く決めろ。</p>
         <p>フン、「誇り高き全集中トレーニング」は、1日1個、静かに鍛える場所だ。誇りは、毎日の積み重ねで作られる。</p>
         <p>フン、「誇り高き美術トリビア」は、1日1つ、美術の面白さを刻む場所だ。日本も西洋も、誇り高く味わえ。</p>
+        <p>フン、「誇り高き神社・仏閣紹介」は、日本全国の神社・仏閣の建立の経緯と御朱印を、毎日1つ刻む場所だ。歴史の重みを、誇り高く味わえ。</p>
       </div>
     </section>
 
@@ -420,6 +428,7 @@ function setupDateCard(selectId,cardId,file,render){
 setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
 setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
 setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p>');
+setupDateCard('shrine-date-select','shrine-card','shrine.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.name+'</strong></p><p>'+x.text+'</p>'+(x.image?'<p><img src="'+x.image+'" alt="御朱印" style="max-width:100%;height:auto"></p>':''));
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
 </script>
 </body>
