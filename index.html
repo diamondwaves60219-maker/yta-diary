@@ -132,6 +132,7 @@
       <div class="about-card" id="phrase-card">
         <p class="about-name">12月30日のワンフレーズ</p>
         <p><strong>Count me in.</strong></p>
+        <p><img src="https://globalpeoplew.shop/cdn/shop/files/Join_our_community_ad3e6c36-4558-43c9-bc8f-dddd57a332b8.jpg?v=1757332473&width=3840" alt="Count me in." style="max-width:100%;height:auto;border-radius:12px;"></p>
         <p><button type="button" onclick="speakPhrase('Count me in.')">音声を聞く</button></p>
         <p>意味：私も参加するよ。私も入れて。</p>
         <p>例：We're going to the exhibition on Saturday. — Count me in!<br>土曜日に展覧会に行くんだ。——私も参加するよ！</p>
@@ -144,6 +145,7 @@
       <div class="about-card" id="adult-card">
         <p class="about-name">12月30日</p>
         <p><strong>Stay with me tonight.</strong></p>
+        <p><img src="https://ispeedreader.com/wp-content/uploads/isfp-estp-relationship-1024x581.jpg" alt="Stay with me tonight." style="max-width:100%;height:auto;border-radius:12px;"></p>
         <p><button type="button" onclick="speakPhrase('Stay with me tonight.')">音声を聞く</button></p>
         <p>意味：今夜は一緒にいて。</p><p>例：Stay with me tonight. I don't want this evening to end.（今夜は一緒にいて。この夜を終わらせたくないんだ。）</p>
         <p class="about-name">12月29日</p>
@@ -446,8 +448,8 @@ function setupDateCard(selectId,cardId,file,render){
   sel.addEventListener('change',show); show();
  }).catch(()=>{});
 }
-setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
-setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p><p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
+setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.phrase+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
+setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.phrase+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
 setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p>');
 setupDateCard('shrine-date-select','shrine-card','shrine.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.name+'</strong></p><p>'+x.text+'</p>'+(x.image?'<p><img src="'+x.image+'" alt="御朱印" style="max-width:100%;height:auto"></p>':''));
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
