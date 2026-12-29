@@ -68,6 +68,7 @@
         <label for="date-select">日付を選ぶ</label>
         <select id="date-select" aria-label="日記の日付を選ぶ">
           <option value="">すべての日付</option>
+          <option value="2026-12-29">2026年12月29日</option>
           <option value="2026-12-28">2026年12月28日</option>
           <option value="2026-12-27">2026年12月27日</option>
           <option value="2026-12-26">2026年12月26日</option>
@@ -77,6 +78,11 @@
       <div id="entries">
         <div class="month-group">
           <h3 class="month-heading"><time datetime="2026-12">2026年12月</time></h3>
+          <article class="entry" data-date="2026-12-29">
+            <time datetime="2026-12-29">2026年12月29日</time>
+            <h3>フン、桃色にキュルルンした男</h3>
+            <p>フン、UNIQLOで富士で着る上着を買った。やはりフード付きを選んでしまうのが道産子の性だ。今日はTWICEのSANAの誕生日、SANAおめでとう㊗️ そして桃がオカルンに想いを伝えた。胸がキュルルン、桃色のファンタジーだ。</p>
+          </article>
           <article class="entry" data-date="2026-12-28">
             <time datetime="2026-12-28">2026年12月28日</time>
             <h3>フン、五穀豊穣を学んだ男</h3>
@@ -355,7 +361,7 @@
             article.appendChild(time);
             if (e.title) { var th=document.createElement('h3'); th.textContent=e.title; article.appendChild(th); }
             article.appendChild(p);
-            if (e.image) { var im=document.createElement('img'); im.src=e.image; im.alt='若い女の子が着てそうな服のイメージ'; im.style.maxWidth='100%'; im.style.height='auto'; article.appendChild(im); }
+            var imgs=e.images||(e.image?[e.image]:[]); imgs.forEach(function(src){ var im=document.createElement('img'); im.src=src; im.alt='日記の画像'; im.style.maxWidth='100%'; im.style.height='auto'; im.style.display='block'; im.style.margin='12px 0'; article.appendChild(im); });
             group.appendChild(article);
           });
           applyDateFilter();
