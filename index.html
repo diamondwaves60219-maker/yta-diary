@@ -120,6 +120,7 @@
         <p class="about-name">12月30日のタロット　星（正位置）</p>
         <p>フン、引いた札は「星」だ。年の瀬の慌ただしさの中でも、先の楽しみを思い描ける日だ。今日やることを一つ決めて、終わったら堂々と休め。夕方の楽しみも、焦らず迎えるがいい。誇りは、静かに積み上がる。</p>
         <p>今日の誕生花：ハボタン（葉牡丹）（花言葉：物事に動じない、祝福）</p>
+        <p><img src="https://kyo366.com/wp-content/uploads/2026/01/112701a.jpg" alt="ハボタン（葉牡丹）" style="max-width:100%;height:auto;border-radius:12px;"></p>
         <p>ラッキーナンバー：9<br>ラッキーカラー：銀とラベンダー<br>ラッキーアイテム：温かい手袋</p>
       </div>
     </section>
@@ -391,6 +392,7 @@
           fortuneCard.appendChild(body);
         }
         if (f.birth_flower) { var bp=document.createElement('p'); bp.textContent='今日の誕生花：'+f.birth_flower+(f.flower_language?'（花言葉：'+f.flower_language+'）':''); fortuneCard.appendChild(bp); }
+        if (f.birth_flower_image) { var ip=document.createElement('p'); var im=document.createElement('img'); im.src=f.birth_flower_image; im.alt=f.birth_flower||'誕生花'; im.style.maxWidth='100%'; im.style.height='auto'; im.style.borderRadius='12px'; ip.appendChild(im); fortuneCard.appendChild(ip); }
         var lucky = [];
         if (f.lucky_number != null && f.lucky_number !== '') lucky.push('ラッキーナンバー：' + f.lucky_number);
         if (f.lucky_color) lucky.push('ラッキーカラー：' + f.lucky_color);
