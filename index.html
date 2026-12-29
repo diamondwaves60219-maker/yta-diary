@@ -184,7 +184,7 @@
       <div class="date-picker"><label for="art-date-select">日付を選ぶ</label><select id="art-date-select"></select></div>
       <div class="about-card" id="art-card">
         <p class="about-name">12月30日</p>
-        <p><strong>俵屋宗達『風神雷神図屏風』</strong></p><p>金地の屏風に、風神と雷神が向かい合う。背景を金で埋めることで、空間は消え、二神の動きだけが際立つ。約100年後、尾形光琳がこの構図を写し、さらに酒井抱一も写した。名作を写すことが、新しい名作を生んだのだ。</p>
+        <p><strong>俵屋宗達『風神雷神図屏風』</strong></p><p><img src="https://i.pinimg.com/originals/bd/07/6a/bd076a60ba8b2b95bc4198bacaa71b69.jpg" alt="俵屋宗達『風神雷神図屏風』" style="max-width:100%;height:auto;border-radius:12px;"></p><p>金地の屏風に、風神と雷神が向かい合う。背景を金で埋めることで、空間は消え、二神の動きだけが際立つ。約100年後、尾形光琳がこの構図を写し、さらに酒井抱一も写した。名作を写すことが、新しい名作を生んだのだ。</p>
         <p class="about-name">12月29日</p>
         <p><strong>レオナルド・ダ・ヴィンチ『モナ・リザ』</strong></p><p>あの微笑みは、輪郭線を引かずに色をぼかす「スフマート」で描かれている。スフマートはイタリア語で「煙のように」という意味。薄い絵具を何層も重ね、境目を消すことで、口元や目元が見る角度で表情を変える。描き切らないからこそ、500年見つめ返してくるのだ。</p>
         <p class="about-name">12月28日</p>
@@ -450,7 +450,7 @@ function setupDateCard(selectId,cardId,file,render){
 }
 setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のワンフレーズ</p><p><strong>'+x.phrase+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.phrase+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'<br>'+x.example_ja+'</p>');
 setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.phrase+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
-setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p>');
+setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.title+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p>'+x.text+'</p>');
 setupDateCard('shrine-date-select','shrine-card','shrine.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.name+'</strong></p><p>'+x.text+'</p>'+(x.image?'<p><img src="'+x.image+'" alt="御朱印" style="max-width:100%;height:auto"></p>':''));
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p><p>'+x.text+'</p><p>'+x.point+'</p>');
 </script>
