@@ -58,6 +58,7 @@
         <button type="button" class="category-tab" data-category="training" aria-pressed="false">誇り高き全集中トレーニング</button>
         <button type="button" class="category-tab" data-category="art" aria-pressed="false">誇り高き美術トリビア</button>
         <button type="button" class="category-tab" data-category="shrine" aria-pressed="false">誇り高き神社・仏閣紹介</button>
+        <button type="button" class="category-tab" data-category="buddha" aria-pressed="false">誇り高すぎて仏！</button>
         <button type="button" class="category-tab" data-category="about" aria-pressed="false">誇り高きROSE PARTYとは</button>
         <button type="button" class="category-tab" data-category="profile" aria-pressed="false">誇り高き自己紹介</button>
       </nav>
@@ -231,6 +232,12 @@
       <div class="about-card" id="shrine-card"><p class="about-name">12月31日</p><p><strong>伏見稲荷大社（京都府京都市伏見区）</strong></p><p>フン、御鎮座は和銅4年、711年2月の初午の日と伝わる。深草の長者・伊呂具秦公が勅命を受け、稲荷山の三つの峰に三柱の神を祀ったのが始まりだ。その年は五穀が実り、天下の人々が福を得たという。全国約3万社の稲荷神社の総本宮だ。御朱印は「伏見稲荷大社」の力強い揮毫に、朱印が重なる。奥社や御膳谷など、山中の奉拝所でも授与される。</p><p><img src="https://static.mercdn.net/item/detail/orig/photos/m67490916984_1.jpg" alt="御朱印" style="max-width:100%;height:auto"></p></div>
     </section>
 
+    <section class="about reveal" id="buddha" data-category="buddha" aria-labelledby="buddha-heading">
+      <h2 id="buddha-heading">誇り高すぎて仏！</h2>
+      <div class="date-picker"><label for="buddha-date-select">日付を選ぶ</label><select id="buddha-date-select"></select></div>
+      <div class="about-card" id="buddha-card"><p class="about-name">12月31日</p><p><strong>楽山大仏（中国・四川省）</strong></p><p>フン、唐の時代、713年から約90年をかけて崖に彫られた弥勒菩薩だ。高さ約71メートル、三つの川が合流する荒波を鎮めるため、僧・海通が発願したという。山そのものが仏となった佇まいは、まさに圧倒的だ。誇り高すぎて仏！</p><p><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leshan_Giant_Buddha%2C_China%2C_2004_-_StrangeInterlude.jpg?width=800" alt="楽山大仏（中国・四川省）" style="max-width:100%;height:auto"></p></div>
+    </section>
+
     <section class="about reveal" id="about" data-category="about" aria-labelledby="about-heading">
       <h2 id="about-heading">誇り高きROSE PARTYとは</h2>
       <div class="about-card">
@@ -245,6 +252,7 @@
         <p>フン、「誇り高き全集中トレーニング」は、1日1個、静かに鍛える場所だ。誇りは、毎日の積み重ねで作られる。</p>
         <p>フン、「誇り高き美術トリビア」は、1日1つ、美術の面白さを刻む場所だ。日本も西洋も、誇り高く味わえ。</p>
         <p>フン、「誇り高き神社・仏閣紹介」は、日本全国の神社・仏閣の建立の経緯と御朱印を、毎日1つ刻む場所だ。歴史の重みを、誇り高く味わえ。</p>
+        <p>フン、「誇り高すぎて仏！」は、日本・世界を問わずイケてる仏像を毎日1尊、画像付きで紹介する場所だ。由来と佇まいを、誇り高きサイヤ人の王子が評価する。仏の誇りに触れて、背筋を伸ばせ。</p>
       </div>
     </section>
 
@@ -483,6 +491,7 @@ setupDateCard('phrase-date-select','phrase-card','phrase.json',x=>'<p class="abo
 setupDateCard('adult-date-select','adult-card','adult-phrase.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.phrase+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.phrase+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p><button type="button" onclick="speakPhrase(\''+x.phrase.replace(/'/g,"\\'")+'\')">音声を聞く</button></p><p>意味：'+x.meaning+'</p><p>例：'+x.example+'（'+x.example_ja+'）</p>');
 setupDateCard('art-date-select','art-card','art.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.title+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.title+'" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p>'+x.text+'</p>');
 setupDateCard('shrine-date-select','shrine-card','shrine.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.name+'</strong></p><p>'+x.text+'</p>'+(x.image?'<p><img src="'+x.image+'" alt="御朱印" style="max-width:100%;height:auto"></p>':''));
+setupDateCard('buddha-date-select','buddha-card','buddha.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日</p><p><strong>'+x.name+'</strong></p><p>'+x.text+'</p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.name+'" style="max-width:100%;height:auto"></p>':''));
 setupDateCard('training-date-select','training-card','training.json',x=>'<p class="about-name">'+x.date.slice(5).replace('-','月')+'日のトレーニング</p><p><strong>'+x.title+'</strong></p>'+(x.image?'<p><img src="'+x.image+'" alt="'+x.title+'の解説画像" style="max-width:100%;height:auto;border-radius:12px;"></p>':'')+'<p>'+x.text+'</p><p>'+x.point+'</p>');
 </script>
 </body>
