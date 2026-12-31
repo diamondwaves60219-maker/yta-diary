@@ -1,6 +1,18 @@
 {
   "fortunes": [
     {
+      "date": "2026-12-31",
+      "title": "12月31日のおみくじ",
+      "result": "大吉",
+      "text": "フン、今年最後のおみくじは大吉だ。午前中に気になることを一つ片づけ、午後は無理に詰め込まず、一年を締める余裕を残せ。夜は温かいものを食べて、来年の楽しみを一つ思い描くがいい。誇りは、静かに積み上がる。",
+      "lucky_number": 1,
+      "lucky_color": "金と深緑",
+      "lucky_item": "年越しそば",
+      "birth_flower": "センリョウ（千両）",
+      "flower_language": "富、財産、色あせぬ恋",
+      "birth_flower_image": "https://www.choutokuji.com/images/season_img28.jpg"
+    },
+    {
       "date": "2026-12-30",
       "title": "12月30日のタロット",
       "result": "星（正位置）",
