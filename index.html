@@ -307,7 +307,17 @@
       <div class="gold-rule gold-rule--small" aria-hidden="true"><span></span></div>
       <p>ytaの誇り高きROSE PARTY</p>
       <p class="footer-sub">誇りは、静かに積み上がる。</p>
-      <p class="footer-counter"><img src="https://komarev.com/ghpvc/?username=rose-party-yta-diary&label=%E8%A6%8B%E5%B1%8A%E3%81%91%E3%81%9F%E8%80%85&color=7B5EA7&style=flat" alt="閲覧数カウンター" loading="lazy"></p>
+      <div class="scouter" aria-label="閲覧数カウンター">
+        <span class="scouter-label">SCOUTER</span>
+        <span class="scouter-power" id="scouter-power">----</span>
+        <span class="scouter-unit">閲覧戦闘力</span>
+      </div>
+      <script>
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/rose-party-yta-diary')
+          .then(function(r){return r.json();})
+          .then(function(d){document.getElementById('scouter-power').textContent=Number(d.value).toLocaleString();})
+          .catch(function(){document.getElementById('scouter-power').textContent='????';});
+      </script>
     </footer>
   
 </main>

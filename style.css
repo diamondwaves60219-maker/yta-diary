@@ -257,3 +257,9 @@ h1, h2, h3 { white-space: nowrap; }
 }
 
 html,body{overflow-x:hidden;}
+
+/* スカウター風カウンター */
+.scouter{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 16px;background:#0a1a0f;border:2px solid #2eff7a;border-radius:6px;box-shadow:0 0 12px rgba(46,255,122,.45),inset 0 0 18px rgba(46,255,122,.15);font-family:'Courier New',monospace}
+.scouter-label{color:#2eff7a;font-size:11px;letter-spacing:.25em;opacity:.8}
+.scouter-power{color:#7dffb0;font-size:26px;font-weight:bold;letter-spacing:.15em;text-shadow:0 0 8px rgba(46,255,122,.9)}
+.scouter-unit{color:#2eff7a;font-size:12px;letter-spacing:.2em}
