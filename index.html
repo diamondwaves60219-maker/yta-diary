@@ -313,7 +313,10 @@
         <span class="scouter-unit">閲覧戦闘力</span>
       </div>
       <script>
-        fetch('https://countapi.mileshilliard.com/api/v1/hit/rose-party-yta-diary')
+        if (location.search.indexOf('owner=1') !== -1) { try { localStorage.setItem('yta-owner','1'); } catch(e){} }
+        var isOwner = false;
+        try { isOwner = localStorage.getItem('yta-owner') === '1'; } catch(e){}
+        fetch('https://countapi.mileshilliard.com/api/v1/' + (isOwner ? 'get' : 'hit') + '/rose-party-yta-diary')
           .then(function(r){return r.json();})
           .then(function(d){document.getElementById('scouter-power').textContent=Number(d.value).toLocaleString();})
           .catch(function(){document.getElementById('scouter-power').textContent='????';});
