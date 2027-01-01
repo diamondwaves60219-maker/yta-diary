@@ -1,6 +1,18 @@
 {
   "fortunes": [
     {
+      "date": "2027-01-02",
+      "title": "1月2日のおみくじ",
+      "result": "吉",
+      "text": "フン、今日のおみくじは吉だ。正月二日目は、急がず整える日だ。明日から始まる楽しみの準備を一つだけ進め、あとは堂々と休め。温かいものを食べて、笑える話を一つ拾うがいい。誇りは、静かに積み上がる。",
+      "lucky_number": 2,
+      "lucky_color": "深紅と白",
+      "lucky_item": "温かい甘酒",
+      "birth_flower": "ツバキ（椿）",
+      "flower_language": "控えめな素晴らしさ、気取らない優美さ",
+      "birth_flower_image": "https://images.pexels.com/photos/7532636/pexels-photo-7532636.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    },
+    {
       "date": "2027-01-01",
       "title": "1月1日のタロット",
       "result": "世界（正位置）",
